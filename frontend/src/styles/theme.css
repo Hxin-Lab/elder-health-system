@@ -1,0 +1,216 @@
+/* 
+   养老社区健康管理系统 - 全局主题
+   ------------------------------------------------------------
+   主色   ：青色 #21ADB3   （主要按钮 / 关键交互 / 选中态 / 链接）
+   过渡色 ：浅青 #96DBDE   （浅底 / hover 过渡 / 未读高亮）
+   强调色 ：紫色 #742AB1   （强调 / 提示 / 次要强调元素）
+   中性色 ：蓝灰 #B9C2D4   （边框 / 占位 / 图标 / 浅分隔）
+   语义色 ：成功绿 #67C23A · 警告橙 #E6A23C · 危险红 #F56C6C
+*/
+
+:root {
+  /* ---------- 主色（青色 Teal）---------- */
+  --color-primary:          #21ADB3;   /* 主色 500 */
+  --color-primary-dark:     #1E9CA1;   /* 加深 10% */
+  --color-primary-deep:     #1A8A8F;   /* 加深 20% */
+  --color-primary-light:    #37B5BB;   /* 减淡 10% */
+  --color-primary-lighter:  #4DBDC2;   /* 减淡 20% */
+  --color-primary-soft:     #90D6D9;   /* 减淡 50% */
+  --color-primary-faint:    #E9F7F7;   /* 减淡 90% / 极浅背景 */
+
+  /* ---------- 过渡色（浅青）---------- */
+  --color-transition:       #96DBDE;
+  --color-transition-soft:  #D3EFF0;
+
+  /* ---------- 强调色（紫色）---------- */
+  --color-accent:           #742AB1;   /* 强调 500 */
+  --color-accent-dark:      #68269F;   /* 加深 10% */
+  --color-accent-light:     #823FB9;   /* 减淡 10% */
+  --color-accent-lighter:   #9055C1;   /* 减淡 20% */
+  --color-accent-soft:      #DCCAEC;   /* 浅紫 */
+  --color-accent-faint:     #F1EAF7;   /* 极浅紫背景 */
+
+  /* ---------- 中性色（蓝灰 + 文本灰）---------- */
+  --color-neutral:          #B9C2D4;   /* 边框 / 占位 / 图标 */
+  --color-neutral-light:    #E6EAF1;   /* 浅分隔 / 浅底 */
+  --color-neutral-faint:    #F2F4F8;   /* 页面浅底 */
+  --text-primary:           #303133;   /* 主文本（对比度 > 12:1） */
+  --text-secondary:         #606266;   /* 次文本（对比度 > 7:1） */
+  --text-muted:             #909399;   /* 弱文本（对比度约 3.9:1，用于辅助） */
+  --border-light:           #E4E7ED;
+
+  /* ---------- 语义状态色 ---------- */
+  --color-success:          #67C23A;
+  --color-success-deep:     #529B2E;
+  --color-success-faint:    #F0F9EB;
+  --color-warning:          #E6A23C;
+  --color-warning-deep:     #D48806;
+  --color-warning-faint:    #FDF6EC;
+  --color-danger:           #F56C6C;
+  --color-danger-deep:      #E03030;
+  --color-danger-faint:     #FFF1F0;
+  --color-info:             #21ADB3;   /* 信息态沿用主色 */
+
+  /* ---------- 兼容旧变量名 ---------- */
+  --bg-white: #ffffff;
+  --bg-light: #F2F4F8;
+  --blue-light:   #E9F7F7;
+  --blue-mid:     #90D6D9;
+  --blue-primary: #21ADB3;
+  --blue-dark:    #1A8A8F;
+  --orange-light:   #F1EAF7;
+  --orange-mid:     #DCCAEC;
+  --orange-primary: #742AB1;
+
+  /* ---------- Element Plus 主色覆盖（全局生效）---------- */
+  --el-color-primary:         #21ADB3;
+  --el-color-primary-light-3: #64C6CA;
+  --el-color-primary-light-5: #90D6D9;
+  --el-color-primary-light-7: #BCE6E8;
+  --el-color-primary-light-8: #D3EFF0;
+  --el-color-primary-light-9: #E9F7F7;
+  --el-color-primary-dark-2:  #1A8A8F;
+}
+
+/* 全局白色背景 */
+body {
+  background: var(--bg-white) !important;
+  color: var(--text-primary);
+}
+
+/* 页面容器白色背景 */
+.layout-container {
+  background: var(--bg-white) !important;
+}
+.layout-content {
+  background: var(--bg-white) !important;
+}
+
+/* Header 白色背景 */
+.layout-header {
+  background: var(--bg-white) !important;
+  border-bottom: 1px solid var(--color-neutral-light) !important;
+}
+
+/* 卡片样式 - 白底、中性色描边 */
+.el-card, .data-card {
+  background: var(--bg-white) !important;
+  border: 1px solid var(--color-neutral-light) !important;
+  box-shadow: 0 1px 4px rgba(33, 173, 179, 0.06) !important;
+  border-radius: 12px !important;
+}
+
+/* 按钮 - 主色用青色 */
+.el-button--primary {
+  --el-button-bg-color: var(--color-primary);
+  --el-button-border-color: var(--color-primary);
+  --el-button-hover-bg-color: var(--color-primary-dark);
+  --el-button-hover-border-color: var(--color-primary-dark);
+  --el-button-active-bg-color: var(--color-primary-deep);
+  --el-button-active-border-color: var(--color-primary-deep);
+  border-radius: 8px !important;
+}
+.el-button--primary.is-plain {
+  --el-button-plain-bg-color: var(--color-primary-faint);
+  --el-button-plain-border-color: var(--color-primary-soft);
+  --el-button-plain-hover-bg-color: var(--color-primary-faint);
+  --el-button-plain-text-color: var(--color-primary-deep);
+}
+
+/* 成功 / 警告按钮保持语义色，仅统一圆角 */
+.el-button--success,
+.el-button--warning {
+  border-radius: 8px !important;
+}
+.el-button--warning {
+  --el-button-bg-color: var(--color-warning);
+  --el-button-border-color: var(--color-warning);
+}
+
+/* Tag 标签（语义映射） */
+.el-tag--success {
+  background-color: var(--color-success-faint) !important;
+  border-color: #B7EB8F !important;
+  color: var(--color-success-deep) !important;
+}
+.el-tag--warning {
+  background-color: var(--color-warning-faint) !important;
+  border-color: #FFD79C !important;
+  color: var(--color-warning-deep) !important;
+}
+.el-tag--danger {
+  background-color: var(--color-danger-faint) !important;
+  border-color: #FFA39E !important;
+  color: var(--color-danger) !important;
+}
+.el-tag--info {
+  background-color: var(--color-primary-faint) !important;
+  border-color: var(--color-primary-soft) !important;
+  color: var(--color-primary-deep) !important;
+}
+
+/* 导航底部 Tab */
+.layout-bottom-nav {
+  background: var(--bg-white) !important;
+  border-top: 1px solid var(--color-neutral-light) !important;
+}
+.nav-item.active {
+  color: var(--color-primary) !important;
+}
+
+/* 侧边栏 - 白色 */
+.layout-sidebar {
+  background: var(--bg-white) !important;
+}
+.sidebar-menu {
+  background: var(--bg-white) !important;
+}
+.sidebar-menu .el-menu-item {
+  color: var(--text-secondary) !important;
+}
+.sidebar-menu .el-menu-item.is-active {
+  color: var(--color-primary-deep) !important;
+  background-color: var(--color-primary-faint) !important;
+}
+.sidebar-menu .el-menu-item:hover {
+  background-color: var(--color-primary-faint) !important;
+}
+
+/* 输入框 */
+.el-input__wrapper {
+  border-radius: 8px !important;
+}
+.el-input__wrapper.is-focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 1px var(--color-primary) !important;
+}
+
+/* 表格 */
+.el-table {
+  background: var(--bg-white) !important;
+}
+.el-table th.el-table__cell {
+  background-color: var(--color-neutral-faint) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* 分割线 / 空状态 */
+.el-divider {
+  border-color: var(--color-neutral-light) !important;
+}
+.el-empty__description {
+  color: var(--text-muted) !important;
+}
+
+/* 统计卡片数字 */
+.stat-value {
+  color: var(--color-primary-deep) !important;
+}
+
+/* 链接 */
+.el-link.el-link--primary {
+  color: var(--color-primary) !important;
+}
+a {
+  color: var(--color-primary);
+}

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.elder.health.mapper.VolunteerInfoMapper">
+
+    <resultMap id="VolunteerResponseMap" type="com.elder.health.dto.response.VolunteerResponse">
+        <id column="id" property="id" />
+        <result column="real_name" property="realName" />
+        <result column="phone" property="phone" />
+        <result column="id_card" property="idCard" />
+        <result column="gender" property="gender" />
+        <result column="birthday" property="birthday" />
+        <result column="emergency_contact" property="emergencyContact" />
+        <result column="emergency_phone" property="emergencyPhone" />
+        <result column="user_id" property="userId" />
+        <result column="auth_status" property="authStatus" />
+        <result column="total_hours" property="totalHours" />
+        <result column="total_tasks" property="totalTasks" />
+        <result column="rating" property="rating" />
+        <result column="skill_tags" property="skillTags" />
+        <result column="created_at" property="createdAt" />
+    </resultMap>
+
+    <select id="findByCommunityIdAndStatusAndNameAndPhone" parameterType="com.elder.health.dto.request.VolunteerParam"  resultMap="VolunteerResponseMap">
+        select v.id, s.real_name, s.phone, v.id_card, s.gender, s.birthday, v.emergency_contact, v.emergency_phone,
+               v.user_id, v.auth_status, v.total_hours, v.total_tasks, v.rating, v.skill_tags, s.created_at
+        from volunteer_info v
+        inner join sys_user s on s.id = v.user_id
+        where v.community_id = #{communityId}
+            <if test="authStatus != null and authStatus != '' ">
+               and v.auth_status = #{authStatus}
+            </if>
+            <if test="name !=null and name != '' ">
+                and s.real_name like CONCAT('%',#{name},'%')
+            </if>
+            <if test="phone != null and phone != '' ">
+                and s.phone like CONCAT('%',#{phone},'%')
+            </if>
+        <if test="page != null and page > 0 and pageSize != null and pageSize > 0">
+            limit #{offset}, #{pageSize}
+        </if>
+
+    </select>
+
+    <select id="findCountByCommunityIdAndStatusAndNameAndPhone" resultType="java.lang.Long"
+            parameterType="com.elder.health.dto.request.VolunteerParam">
+        select count(1)
+        from volunteer_info v
+        inner join sys_user s on s.id = v.user_id
+        where v.community_id = #{communityId}
+            <if test="authStatus != null and authStatus != '' ">
+                and v.auth_status = #{authStatus}
+            </if>
+            <if test="name !=null and name != '' ">
+                and s.real_name like CONCAT('%',#{name},'%')
+            </if>
+            <if test="phone != null and phone != '' ">
+                and s.phone like CONCAT('%',#{phone},'%')
+            </if>
+    </select>
+
+
+</mapper>

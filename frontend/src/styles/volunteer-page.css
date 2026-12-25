@@ -1,0 +1,64 @@
+.volunteer-page {
+  padding: 24px;
+  color: var(--text-primary);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.page-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.page-filters > .el-date-editor,
+.page-filters > .el-select {
+  width: 180px;
+}
+
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .volunteer-page {
+    padding: 16px;
+  }
+  .page-filters > .el-date-editor,
+  .page-filters > .el-select {
+    width: 100%;
+  }
+}
+
+.text-right {
+  text-align: right;
+}
+
+.loading-wrapper {
+  min-height: 300px;
+}
+
+.empty-state {
+  margin-top: 60px;
+}
+
+.task-list,
+.task-grid {
+  margin-top: 8px;
+}
